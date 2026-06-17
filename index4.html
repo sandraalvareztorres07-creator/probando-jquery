@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap JS - Componentes Interactivos</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container py-5">
+
+        <h1 class="mb-5">
+            Bootstrap JS: Popover, Modal, Tooltip y Dropdown
+        </h1>
+
+        <!-- ================================================= -->
+        <!-- TOOLTIP -->
+        <!-- ================================================= -->
+
+        <div class="mb-5">
+
+            <h2>1. Tooltip</h2>
+
+            <p>
+                Muestra un pequeño mensaje cuando el usuario pasa el cursor
+                sobre el botón.
+            </p>
+
+            <button
+                type="button"
+                class="btn btn-success"
+                data-bs-toggle="tooltip"
+                data-bs-placement="top"
+                title="Este es un Tooltip">
+
+                Pasa el mouse aquí
+
+            </button>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- POPOVER -->
+        <!-- ================================================= -->
+
+        <div class="mb-5">
+
+            <h2>2. Popover</h2>
+
+            <p>
+                Similar al Tooltip, pero permite mostrar más contenido.
+            </p>
+
+            <button
+                type="button"
+                class="btn btn-primary"
+                data-bs-toggle="popover"
+                data-bs-title="Título del Popover"
+                data-bs-content="Este contenido aparece al hacer clic sobre el botón.">
+
+                Abrir Popover
+
+            </button>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- MODAL -->
+        <!-- ================================================= -->
+
+        <div class="mb-5">
+
+            <h2>3. Modal</h2>
+
+            <p>
+                Abre una ventana emergente sobre la página.
+            </p>
+
+            <button
+                class="btn btn-warning"
+                data-bs-toggle="modal"
+                data-bs-target="#miModal">
+
+                Abrir Modal
+
+            </button>
+
+        </div>
+
+
+        <!-- Ventana Modal -->
+
+        <div class="modal fade"
+            id="miModal"
+            tabindex="-1">
+
+            <div class="modal-dialog">
+
+                <div class="modal-content">
+
+                    <!-- Cabecera -->
+
+                    <div class="modal-header">
+
+                        <h5 class="modal-title">
+                            Título del Modal
+                        </h5>
+
+                        <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal">
+                        </button>
+
+                    </div>
+
+                    <!-- Cuerpo -->
+
+                    <div class="modal-body">
+
+                        Este es el contenido principal del modal.
+
+                        <p class="mt-3">
+                            Aquí puedes colocar formularios, imágenes,
+                            mensajes o cualquier otro contenido HTML.
+                        </p>
+
+                    </div>
+
+                    <!-- Pie -->
+
+                    <div class="modal-footer">
+
+                        <button
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                            Cerrar
+
+                        </button>
+
+                        <button class="btn btn-primary">
+
+                            Guardar cambios
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- DROPDOWN -->
+        <!-- ================================================= -->
+
+        <div class="mb-5">
+
+            <h2>4. Dropdown</h2>
+
+            <p>
+                Permite mostrar un menú desplegable.
+            </p>
+
+            <div class="dropdown">
+
+                <button
+                    class="btn btn-danger dropdown-toggle"
+                    data-bs-toggle="dropdown">
+
+                    Menú
+
+                </button>
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            Perfil
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            Configuración
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            Ayuda
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+
+    <script>
+
+        // ==========================================
+        // ACTIVAR TODOS LOS TOOLTIPS
+        // ==========================================
+
+        const tooltipTriggerList =
+            document.querySelectorAll('[data-bs-toggle="tooltip"]');
+
+        tooltipTriggerList.forEach(function (tooltipElement) {
+
+            new bootstrap.Tooltip(tooltipElement);
+
+        });
+
+
+        // ==========================================
+        // ACTIVAR TODOS LOS POPOVERS
+        // ==========================================
+
+        const popoverTriggerList =
+            document.querySelectorAll('[data-bs-toggle="popover"]');
+
+        popoverTriggerList.forEach(function (popoverElement) {
+
+            new bootstrap.Popover(popoverElement);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

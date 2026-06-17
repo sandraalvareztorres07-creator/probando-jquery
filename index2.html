@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos y Funciones en jQuery</title>
+
+    <!-- CDN de jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        h1 {
+            transition: 0.5s;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="titulo">Aprendiendo jQuery</h1>
+
+    <button id="btnRojo">Cambiar a Rojo</button>
+    <button id="btnAzul">Cambiar a Azul</button>
+    <button id="btnOcultar">Ocultar Título</button>
+
+    <script>
+
+        // ===== FUNCIÓN REUTILIZABLE =====
+        function cambiarRojo() {
+            $("#titulo").css("color", "red");
+        }
+
+        // Evento click usando función reutilizable
+        $("#btnRojo").click(cambiarRojo);
+
+
+
+        // ===== OTRA FUNCIÓN REUTILIZABLE =====
+        function cambiarAzul() {
+            $("#titulo").css("color", "blue");
+        }
+
+        $("#btnAzul").click(cambiarAzul);
+
+
+
+        // ===== FUNCIÓN ANÓNIMA =====
+        $("#btnOcultar").click(function () {
+
+            $("#titulo").hide("slow");
+
+        });
+
+    </script>
+
+</body>
+
+</html>

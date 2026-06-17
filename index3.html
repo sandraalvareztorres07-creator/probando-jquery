@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo Smooth Scroll con jQuery</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        section {
+            height: 100vh;
+            padding: 50px;
+        }
+
+        #section1 {
+            background-color: pink;
+        }
+
+        #section2 {
+            background-color: lightyellow;
+        }
+
+        h1,
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background-color: #555;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- SECCIÓN 1 -->
+    <section id="section1">
+
+        <h1>Smooth Scroll con jQuery</h1>
+
+        <p>
+            Este ejemplo muestra cómo desplazarse suavemente entre
+            distintas secciones de una página.
+        </p>
+
+        <a href="#section2">
+            Ir a la Sección 2 ↓
+        </a>
+
+    </section>
+
+    <!-- SECCIÓN 2 -->
+    <section id="section2">
+
+        <h2>Sección 2</h2>
+
+        <p>
+            Llegaste aquí utilizando la técnica Smooth Scroll.
+        </p>
+
+        <a href="#section1">
+            Volver al inicio ↑
+        </a>
+
+    </section>
+
+    <!-- CDN de jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <script>
+
+        // Espera a que todo el documento esté cargado
+        $(document).ready(function () {
+
+            // Escucha el clic en todos los enlaces <a>
+            $("a").on("click", function (event) {
+
+                // Verifica que el enlace tenga un hash (#)
+                if (this.hash !== "") {
+
+                    // Evita el salto instantáneo del navegador
+                    event.preventDefault();
+
+                    // Guarda el destino (#section1 o #section2)
+                    var hash = this.hash;
+
+                    // Realiza la animación de desplazamiento
+                    $("html, body").animate({
+
+                        // Posición vertical del elemento destino
+                        scrollTop: $(hash).offset().top
+
+                    }, 800, function () {
+
+                        // Actualiza la URL al finalizar
+                        window.location.hash = hash;
+
+                    });
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
